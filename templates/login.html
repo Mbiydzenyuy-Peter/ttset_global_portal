@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Login | TTSET GLOBAL LTD{% endblock %}
+{% block content %}
+<div class="form-card">
+    <p class="eyebrow">Secure Staff Access</p>
+    <h1>Portal Login</h1>
+    <p class="lead">Access the TTSET GLOBAL LTD internal platform using your approved staff credentials.</p>
+    <form method="post" class="auth-form">
+        <label>Username
+            <input type="text" name="username" placeholder="Enter username" required>
+        </label>
+        <label>Password
+            <input type="password" name="password" placeholder="Enter password" required>
+        </label>
+        <button class="btn btn-primary" type="submit">Log In</button>
+    </form>
+    <div class="credential-box credential-box-soft">
+        <p><strong>Demo Admin:</strong> admin / Admin@12345</p>
+        <p><strong>Demo Worker:</strong> worker / Worker@12345</p>
+    </div>
+</div>
+{% endblock %}

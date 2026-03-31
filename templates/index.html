@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Welcome | TTSET GLOBAL LTD{% endblock %}
+{% block content %}
+<section class="hero-card hero-home">
+    <div>
+        <p class="eyebrow">Welcome to TTSET GLOBAL LTD</p>
+        <h1>TTSET GLOBAL LTD</h1>
+        <p class="lead hero-text">
+            Empowering businesses and learners through technology, training, and digital solutions.
+        </p>
+        <div class="button-row">
+            <a class="btn btn-primary" href="{{ url_for('login') }}">Access Staff Portal</a>
+            <a class="btn btn-secondary" href="{{ url_for('register') }}">Register Staff</a>
+        </div>
+    </div>
+
+    <aside class="note-card portal-card">
+        <h3>Internal Portal</h3>
+        <p class="muted">
+            This portal supports secure staff access for TTSET GLOBAL LTD with role-based login for administrators and workers.
+        </p>
+        <div class="credential-box">
+            <p><strong>Demo Admin:</strong> admin / Admin@12345</p>
+            <p><strong>Demo Worker:</strong> worker / Worker@12345</p>
+        </div>
+    </aside>
+</section>
+
+<section class="section-block" id="services">
+    <div class="section-heading">
+        <p class="eyebrow">Our Core Services</p>
+        <h2>Services Highlight</h2>
+        <p class="lead">A few of the key services currently showcased on the TTSET GLOBAL LTD homepage.</p>
+    </div>
+
+    <div class="feature-grid three-col">
+        <article class="panel feature-card">
+            <h3>Software Development</h3>
+            <p>Custom web and desktop systems built to solve real business and operational challenges.</p>
+        </article>
+        <article class="panel feature-card">
+            <h3>Data Analytics</h3>
+            <p>Clear reporting, dashboards, and business insights that support better decisions.</p>
+        </article>
+        <article class="panel feature-card">
+            <h3>Cybersecurity</h3>
+            <p>Secure access practices, awareness, and system protection for modern digital environments.</p>
+        </article>
+    </div>
+</section>
+
+<section class="cta-strip">
+    <div>
+        <p class="eyebrow">Get Started</p>
+        <h2>Ready to work with TTSET GLOBAL LTD?</h2>
+    </div>
+    <div class="button-row">
+        <a class="btn btn-secondary" href="#contact-info">Contact Us</a>
+        <a class="btn btn-secondary" href="#services">Explore Services</a>
+        <a class="btn btn-primary" href="{{ url_for('login') }}">Access Staff Portal</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}My Profile | TTSET GLOBAL LTD{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Worker Area</p>
+        <h1>My Profile</h1>
+        <p class="lead">Personal staff details visible only to the authenticated worker.</p>
+    </div>
+</div>
+
+<div class="panel profile-card">
+    <div class="profile-row">
+        <span>Full Name</span>
+        <strong>{{ user.full_name }}</strong>
+    </div>
+    <div class="profile-row">
+        <span>Username</span>
+        <strong>{{ user.username }}</strong>
+    </div>
+    <div class="profile-row">
+        <span>Email</span>
+        <strong>{{ user.email }}</strong>
+    </div>
+    <div class="profile-row">
+        <span>Department</span>
+        <strong>{{ user.department }}</strong>
+    </div>
+    <div class="profile-row">
+        <span>Role</span>
+        <strong>{{ user.role|capitalize }}</strong>
+    </div>
+</div>
+{% endblock %}

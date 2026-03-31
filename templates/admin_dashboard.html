@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | TTSET GLOBAL LTD{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Admin Area</p>
+        <h1>Admin Dashboard</h1>
+        <p class="lead">Manage users and view system summary for TTSET GLOBAL LTD.</p>
+    </div>
+</div>
+
+<div class="grid stats-grid-dashboard">
+    <div class="panel stat-summary-card">
+        <h3>Total Users</h3>
+        <p class="stat-number">{{ total_users }}</p>
+    </div>
+
+    <div class="panel stat-summary-card">
+        <h3>Total Workers</h3>
+        <p class="stat-number">{{ total_workers }}</p>
+    </div>
+
+    <div class="panel stat-summary-card">
+        <h3>Total Admins</h3>
+        <p class="stat-number">{{ total_admins }}</p>
+    </div>
+
+    <div class="panel stat-summary-card">
+        <h3>Latest Registered User</h3>
+        {% if latest_user %}
+            <p><strong>{{ latest_user.full_name }}</strong></p>
+            <p class="muted">@{{ latest_user.username }}</p>
+            <p class="muted">{{ latest_user.department }} • {{ latest_user.role|capitalize }}</p>
+        {% else %}
+            <p class="muted">No user found.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Staff Directory</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.full_name }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.department }}</td>
+                    <td><span class="pill">{{ user.role|capitalize }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
